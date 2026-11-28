@@ -296,7 +296,7 @@ def test_next_action_uncertainty_link_is_mapped_when_action_survives_arbitration
         ("duplicate_intent", "intent_id duplicado"),
         ("unknown_intent_ref", "intent_id desconhecido"),
         ("missing_path_intent", "referenciar ao menos um intent_id"),
-        ("invalid_importance", "enum M1/M2 inválido"),
+        ("invalid_importance", "SCHEMA_VALIDATION_FAILED"),
     ],
 )
 def test_invalid_m2_output_fails_closed_without_retry_or_silent_repair(mutation, expected_error, tmp_path):

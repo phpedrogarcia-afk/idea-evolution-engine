@@ -7,7 +7,7 @@ from typing import Type, TypeVar, Optional, Dict, Any, Callable
 from copy import deepcopy
 import json
 import time
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError
 from src.idea_evolution.providers.base import ModelRunner, ModelResponse, ModelUsage
 from src.idea_evolution.stages.contracts import (
     UnderstandOutput,
@@ -132,10 +132,21 @@ class FakeModelRunner(ModelRunner):
             if isinstance(data, dict):
                 if output_schema.__name__ == "LeanFirstPassOutput":
                     data = self._legacy_first_pass_fixture_with_m2_fields(data, prompt_text)
-                parsed = output_schema.model_validate(data)
+                raw_text = json.dumps(data, indent=2)
+                try:
+                    parsed = output_schema.model_validate(data)
+                except ValidationError as exc:
+                    return ModelResponse(
+                        parsed=None,
+                        raw_text=raw_text,
+                        provider=self.provider,
+                        model=model_name or self.default_model,
+                        retry_count=0,
+                        error=f"SCHEMA_VALIDATION_FAILED: {exc}",
+                    )
                 return ModelResponse(
                     parsed=parsed,
-                    raw_text=json.dumps(data, indent=2),
+                    raw_text=raw_text,
                     provider=self.provider,
                     model=model_name or self.default_model,
                     usage=ModelUsage(prompt_tokens=150, completion_tokens=100, total_tokens=250),

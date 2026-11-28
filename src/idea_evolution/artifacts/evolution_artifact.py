@@ -35,7 +35,8 @@ FROZEN_LEAN_CORE_HASH_RQ11 = "1d294c2be6b9e52733e2e543b7b921b2f0fb64034ebced95aa
 # M2 intentionally updates first-pass representation/prompt files in the hashed
 # bundle. Historical identities stay immutable; new artifacts use the V1.2 pin.
 FROZEN_LEAN_CORE_HASH_V1_2 = "cc59c4ba350087f84398a030e5f6a25f5f7a8184ee848e7f494c6e1367ae962a"
-FROZEN_LEAN_CORE_HASH = FROZEN_LEAN_CORE_HASH_V1_2
+FROZEN_LEAN_CORE_HASH_V1_2_R3 = "66079dbaecddb278a0c428deebfd2d34ded5273a204c2f55e097e01cb6795b18"
+FROZEN_LEAN_CORE_HASH = FROZEN_LEAN_CORE_HASH_V1_2_R3
 
 
 class TreatmentMode(str, Enum):

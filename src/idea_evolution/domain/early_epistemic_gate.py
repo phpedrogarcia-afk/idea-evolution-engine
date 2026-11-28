@@ -6,6 +6,7 @@ Implementação offline e desacoplada para a arquitetura Lean IEE L1 (FIOIDEIAS-
 
 from __future__ import annotations
 import hashlib
+from copy import deepcopy
 from datetime import datetime
 from enum import Enum
 from typing import List, Optional, Dict, Any, Tuple
@@ -102,12 +103,12 @@ class FirstPassIntentItem(BaseModel):
     intent_id: str = Field(min_length=1)
     source_quote: str
     interpretation: str
-    # Plain strings keep the provider schema compact; validate_strong_maturation
-    # enforces the same closed vocabularies before any artifact is created.
-    importance: str
-    origin_type: str
+    # Closed vocabularies belong in the provider-facing schema itself.
+    # The model chooses meaning; it does not invent new domain labels.
+    importance: FirstPassIntentImportance
+    origin_type: FirstPassIntentOriginType
     treatment_in_current_form: str
-    status: str
+    status: FirstPassIntentTreatmentStatus
 
 
 class GateAuthority(BaseModel):
@@ -131,6 +132,34 @@ def _compact_first_pass_schema(schema: Dict[str, Any]) -> None:
                 compact(value)
 
     compact(schema)
+
+
+def _inline_single_use_enums(schema: Dict[str, Any]) -> None:
+    """Inline single-use enum definitions without removing their constraints."""
+    definitions = schema.get("$defs", {})
+    for name, definition in list(definitions.items()):
+        if "enum" not in definition:
+            continue
+        reference = f"#/$defs/{name}"
+        uses: List[Dict[str, Any]] = []
+
+        def find(node: Any) -> None:
+            if isinstance(node, dict):
+                if node.get("$ref") == reference:
+                    uses.append(node)
+                for value in node.values():
+                    find(value)
+            elif isinstance(node, list):
+                for value in node:
+                    find(value)
+
+        find(schema)
+        if len(uses) == 1:
+            node = uses[0]
+            del node["$ref"]
+            for key, value in definition.items():
+                node.setdefault(key, deepcopy(value))
+            del definitions[name]
 
 
 class LeanVulnerability(BaseModel):
@@ -195,6 +224,7 @@ class LeanFirstPassOutput(BaseModel):
     def model_json_schema(cls, *args: Any, **kwargs: Any) -> Dict[str, Any]:
         schema = super().model_json_schema(*args, **kwargs)
         _compact_first_pass_schema(schema)
+        _inline_single_use_enums(schema)
         # These are required for live M2 generation even though defaults retain
         # compatibility for existing in-process gate/test constructors.
         required = schema.setdefault("required", [])
