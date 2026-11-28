@@ -1,5 +1,8 @@
 # AI-START-HERE — Ponto de Entrada Canônico para IAs e Agentes
 
+> **CONTINUIDADE CANÔNICA:** antes de usar este roteador, leia [`docs/PROJECT-COMPASS.md`](docs/PROJECT-COMPASS.md). A bússola concentra origem, filosofia, estado verificado, decisões fechadas, direção atual e próximo passo. Este arquivo continua sendo o roteador de contexto profundo.
+
+
 > **LEITURA OBRIGATÓRIA ANTES DE QUALQUER OPERAÇÃO NESTE REPOSITÓRIO.**
 > *Este arquivo é o roteador de entrada do Idea Evolution Engine (IEE). Ele orienta sua cognição para o contexto correto sem desperdício de tokens.*
 
