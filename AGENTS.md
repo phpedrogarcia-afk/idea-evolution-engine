@@ -1,5 +1,8 @@
 # AGENTS.md — Regras de Conduta para Agentes e IAs
 
+> **PRIMEIRA LEITURA OBRIGATÓRIA:** [`docs/PROJECT-COMPASS.md`](docs/PROJECT-COMPASS.md). Ela é a bússola de continuidade do projeto. Depois siga `AI-START-HERE.md` e a hierarquia formal de fontes.
+
+
 > Este documento define as regras operacionais estritas para qualquer modelo de linguagem (LLM) ou agente autônomo operando neste repositório.
 
 ---
