@@ -188,11 +188,13 @@ Essa pergunta ainda não foi respondida com um artefato V1.2 válido.
 
 **Branch de desenvolvimento:** `fioideias/v1.2-maturation`
 
-**Snapshot verificado em 2026-11-27:** `e1444607eb003d93f02ef670b6232c8208900a2b`
+**Baseline M1–M5:** `e1444607eb003d93f02ef670b6232c8208900a2b`
 
-**Release/base estável em `main`:** `dc53dc56d821d8e8a4f2fcb9865f8afcca6572c1`
+**Baseline de código pós-R3:** `5af46eef8a61b01f29c2e078b1d4f307486d03c2`
 
-A branch V1.2 está à frente do `main` e contém M1–M5.
+**Release V1.1 de código em `main`:** `dc53dc56d821d8e8a4f2fcb9865f8afcca6572c1` (documentação de continuidade posterior pode avançar o HEAD sem alterar esse baseline de produto).
+
+A branch V1.2 está à frente da release V1.1 e contém M1–M5 mais o endurecimento R3.
 
 ### M1 — contrato e compatibilidade
 
@@ -350,13 +352,13 @@ Isso é defeito de contrato, não motivo para normalização silenciosa.
 
 ---
 
-## 13. Direção IMEDIATA — R3
+## 13. Direção IMEDIATA — prova prospectiva pós-R3
 
-**Próximo trabalho recomendado e ainda não concluído:**
+### R3 — Strict Domain Wire Contract: CONCLUÍDO OFFLINE
 
-### R3 — Strict Domain Wire Contract
+Código: `5af46eef8a61b01f29c2e078b1d4f307486d03c2`.
 
-Objetivo:
+O contrato agora segue:
 
 ```text
 CANONICAL DOMAIN ENUM
@@ -370,25 +372,30 @@ CONSTRAINED STRUCTURED OUTPUT
 RUNTIME VALIDATION
 ```
 
+`importance`, `origin_type` e `status` são vocabulários fechados no schema. Não há aliases ou normalização silenciosa. O schema strict medido tem 4.744 caracteres e preserva compatibilidade strict validada offline.
+
+**R3 está congelado salvo nova evidência material.**
+
+### Próximo experimento exato
+
+> executar **uma única nova maturação real da Fiobase** pelo caminho V1.2, sem alterar prompt, schema ou semântica, e — somente se houver artefato válido — medir independentemente fonte → ledger → Forma Atual.
+
 Regras:
 
-- usar os enums já existentes como fonte única;
-- nenhum alias como `high`, `Alta`, `captured`, `ACTIVE`;
-- nenhuma normalização silenciosa;
-- nenhuma mudança no significado da maturação;
-- provider-neutral;
-- colher implementação experimental anterior apenas quando generalizável;
-- preferir Structured Outputs estritos/constrained decoding quando suportado;
-- testar offline antes de nova inferência real.
+- usar a entrada Fiobase exata já congelada; não enriquecê-la;
+- a chamada externa exige autorização humana explícita separada;
+- preservar raw response antes de validação destrutiva;
+- nenhuma regeneração até “ficar boa”;
+- nenhum provider hopping se a rota falhar;
+- `M3 NO_BLOCKING_GAP_DETECTED` não substitui a avaliação semântica independente;
+- usar o mapa fonte já preparado: 7 intenções materiais, incluindo 2 core intents, 5 material subintents e 2 explicit constraints (categorias podem se sobrepor);
+- distinguir falha de provider/estrutura de perda semântica.
 
-Depois de R3:
+A evidência decidirá:
 
-> executar **uma única Fiobase real**, obter um artefato V1.2 válido e então medir semanticamente fonte → ledger → current form.
-
-Somente essa evidência decidirá:
-
-- **V1.2 candidata a release**, se houver ganho e cobertura satisfatórios; ou
-- **V1.3 Source Contract**, se perda semântica material for comprovada.
+- **artefato válido + ganho/cobertura satisfatórios → V1.2 candidata a fechamento/release**;
+- **artefato válido + perda semântica material → desenhar V1.3 Source Contract**;
+- **falha de rota/estrutura → NOT_EVALUABLE e STOP**, sem caça automática a outro provider.
 
 ---
 

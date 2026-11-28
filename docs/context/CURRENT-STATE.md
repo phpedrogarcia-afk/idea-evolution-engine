@@ -1,20 +1,20 @@
 # docs/context/CURRENT-STATE.md — Snapshot Operacional Dinâmico
 
 > **ESTE DOCUMENTO É A DECLARAÇÃO OPERACIONAL VIVA DO ESTADO DO REPOSITÓRIO.**
-> Atualizado em: 2026-10-04 | Fase: V1.2 — MATURATION
+> Atualizado em: 2026-11-27 | Fase: V1.2 — STRICT WIRE / PROSPECTIVE PROOF
 
-## Estado operacional vigente — FioIdeias V1.2 / M5
+## Estado operacional vigente — FioIdeias V1.2 / R3
 
-Este bloco supersede o snapshot M06/V1.0.1 abaixo, que permanece como histórico.
+Este bloco supersede os snapshots M5 e M06/V1.0.1 abaixo, preservados como histórico.
 
-- **Fase ativa:** projeção local dos resultados de maturação V1.2 na interface, sobre os contratos M1–M4 já congelados.
-- **Branch de trabalho:** `fioideias/v1.2-maturation`; M5 parte do HEAD aceito `544bb9a6884e7d98310e442d31dfb4fd1a8605cd`.
-- **M5:** a UI expõe Forma Atual, descobertas, possibilidades candidatas, incerteza/próximo passo, decisões abertas e detalhes do laboratório usando somente campos existentes do `EvolutionArtifact`; não altera prompts, serviço, autoridade ou semântica do núcleo.
-- **Compatibilidade:** artefatos schema 1.0 continuam mostrando cobertura como `NOT_EVALUATED`; artefatos schema 1.1 mantêm seu schema e projetam seus campos suportados sem mutação.
-- **Limites epistêmicos:** possibilidades continuam hipóteses; decisões abertas não são solicitações de autoridade humana; `NO_BLOCKING_GAP_DETECTED` é estrutural e não prova validade semântica. `UNRESOLVED` é destacado junto dos issues estruturais disponíveis.
-- **Verificação:** 46 testes focados; suíte determinística completa em cópia temporária isolada `637 passed, 0 failed, 1 PytestCollectionWarning`; inspeção visual Playwright offline em 1440×1000, 768×1024 e 390×844. `PROVIDER_CALLS=0`, `QWEN_CALLS=0`.
-- **Execução e autoridade:** navegador apontado somente a `127.0.0.1:8765` com serviço de fixtures; núcleo V1.1, prompts, provedor, Qwen, launcher desktop e holdouts não alterados.
-- **Próximo passo autorizado:** commit normal e push fast-forward somente para `origin/fioideias/v1.2-maturation`, então parar. M6 requer missão humana separada.
+- **Fase ativa:** R3 — Strict Domain Wire Contract concluído offline; próxima incerteza é obter um artefato Fiobase V1.2 válido e medir cobertura semântica fonte → ledger → Forma Atual.
+- **Branch de trabalho:** `fioideias/v1.2-maturation`; código R3 em `5af46eef8a61b01f29c2e078b1d4f307486d03c2`.
+- **R3:** `importance`, `origin_type` e `status` do first pass agora são enums fechados no schema apresentado ao modelo. Valores como `high`, `Alta`, `captured` e `ACTIVE` são ilegais na fronteira estruturada, sem aliases ou normalização silenciosa.
+- **Structured output:** o schema provider-neutral continua compatível com strict mode; schema strict medido em 4.744 caracteres e validação de compatibilidade Cerebras retornou PASS. Groq já usa `json_schema.strict=true` no runner nativo.
+- **Pin científico ativo:** `FROZEN_LEAN_CORE_HASH_V1_2_R3 = 66079dbaecddb278a0c428deebfd2d34ded5273a204c2f55e097e01cb6795b18`; pins históricos V1.1/RQ11/V1.2 permanecem imutáveis.
+- **Verificação R3:** 30 testes direcionados PASS; suíte não dependente do ambiente histórico M05.5: `582 passed, 0 failed, 1 PytestCollectionWarning`. A execução integral encontrou 39 falhas exclusivamente no harness histórico M05.5 por ambiente local ausente/relocado (`openai-harmony==0.0.8`, `CEREBRAS_API_KEY` e holdout em caminho antigo); nenhuma dessas falhas atingiu o código R3.
+- **Limite epistêmico permanece:** schema válido não prova maturação boa. `NO_BLOCKING_GAP_DETECTED` continua estrutural, não prova preservação semântica.
+- **Próximo passo:** uma única execução prospectiva da Fiobase em rota explicitamente autorizada, sem mudar prompt/contrato, seguida de avaliação independente de cobertura semântica. Nenhuma nova chamada externa está implicitamente autorizada por este registro.
 - **Release V1.1:** inalterada.
 
 ---

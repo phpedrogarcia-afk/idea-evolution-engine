@@ -662,3 +662,17 @@
 - **Verificação:** 46 testes focados; suíte completa em cópia temporária gravável `637 passed, 0 failed, 1 PytestCollectionWarning`. Playwright/Chromium local somente contra `127.0.0.1:8765` com fixtures offline, em 1440×1000, 768×1024 e 390×844. Capturas externas ao checkout em `%TEMP%\FioIdeias_M5_Screenshots`.
 - **Execução:** `PROVIDER_CALLS=0`, `QWEN_CALLS=0`; holdouts/reveal não acessados; launcher desktop não alterado; núcleo científico V1.1, prompts, autoridade e serviço de maturação não alterados.
 - **Resultado:** `M5_PASS` no envelope de projeção/compatibilidade/verificação visual; sem validação semântica de resultados ou avaliação com provedor.
+
+
+---
+
+### [FIOIDEIAS-V1.2-R3-STRICT-DOMAIN-WIRE-CONTRACT] Vocabulário canônico no structured output
+- **Data:** 2026-11-27
+- **Base:** `fioideias/v1.2-maturation`; baseline M1–M5 `e1444607eb003d93f02ef670b6232c8208900a2b`; documentação de continuidade já incorporada antes do R3.
+- **Código R3:** `5af46eef8a61b01f29c2e078b1d4f307486d03c2`.
+- **Por que:** execuções independentes produziram JSON parseável com rótulos não canônicos em campos de domínio fechado (`Alta`/`ACTIVE` e `high`/`captured`). O runtime rejeitava tarde demais porque o model-facing wire declarava strings livres.
+- **O que mudou:** `FirstPassIntentItem.importance`, `origin_type` e `status` agora usam diretamente os enums M1/M2 existentes; compactação do schema preserva os enums; nenhum alias, tradução ou normalização silenciosa; FakeModelRunner passou a representar validação estruturada fail-closed em vez de vazar `ValidationError`.
+- **Compatibilidade:** schema strict resultante = 4.744 caracteres; validação de compatibilidade strict Cerebras = PASS; Groq já usa `json_schema.strict=true` no runner nativo. Sem mudança de prompt de maturação, M3, M4 ou UI.
+- **Pin ativo:** `FROZEN_LEAN_CORE_HASH_V1_2_R3 = 66079dbaecddb278a0c428deebfd2d34ded5273a204c2f55e097e01cb6795b18`; pins históricos preservados.
+- **Verificação:** 30 testes direcionados PASS; suíte independente do ambiente histórico M05.5: `582 passed, 0 failed, 1 PytestCollectionWarning`. Suíte integral: `610 passed / 39 failed / 1 warning`; as 39 falhas são exclusivamente harness M05.5 dependente de ambiente ausente/relocado (`openai-harmony==0.0.8`, credencial Cerebras e caminho histórico de holdout), não regressões R3.
+- **Resultado:** `R3_STRICT_WIRE_READY`. Próxima incerteza: obter uma única maturação Fiobase V1.2 válida e avaliar cobertura semântica independente. Chamada externa exige autorização humana separada.

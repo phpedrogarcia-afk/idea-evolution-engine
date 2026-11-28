@@ -11,8 +11,9 @@
 - [x] **FIOIDEIAS-V1.2-M3-DETERMINISTIC-COVERAGE-GATE:** Gate determinístico integrado após o mapper; estados `NO_BLOCKING_GAP_DETECTED` e `REPAIR_REQUIRED`; 15 testes M3 e suíte completa 602/602 aprovados offline.
 - [x] **FIOIDEIAS-V1.2-M4-FOCUSED-REPAIR:** Patch tipado, uma oportunidade, teto global de 2 chamadas lógicas, gate M3 reexecutado uma vez; 19 testes M4 e suíte completa 621/621 aprovados offline.
 - [x] **FIOIDEIAS-V1.2-M5-UI-MATURATION-PROJECTION:** UI local projeta somente campos suportados dos artefatos M1–M4; 46 testes focados, suíte completa 637/637 e verificação visual offline em três larguras.
-- [ ] **V1.2-M6:** Nenhuma missão ativa. Requer missão/autorização humana específica; não iniciar automaticamente.
-- **Nota de autoridade:** esta missão cobre somente a projeção UI M5, seus testes/registros, commit e push nesta branch. Não autoriza merge, tag, release, provedor, Qwen ou M6.
+- [x] **FIOIDEIAS-V1.2-R3-STRICT-DOMAIN-WIRE-CONTRACT:** first-pass wire agora expõe os vocabulários canônicos fechados de importance/origin/status no JSON Schema; sem aliases ou normalização silenciosa. Código R3: `5af46eef8a61b01f29c2e078b1d4f307486d03c2`.
+- [ ] **V1.2-PROSPECTIVE-FIOBASE-PROOF:** executar exatamente uma nova maturação Fiobase pelo caminho V1.2 e, se houver artefato válido, medir independentemente cobertura semântica fonte → ledger → Forma Atual.
+- **Nota de autoridade:** a próxima execução envia conteúdo privado da Fiobase a um provedor externo e exige autorização humana explícita separada. Não há autorização implícita para chamada de provedor, retry, provider hopping, merge, tag ou release.
  
 ---
 

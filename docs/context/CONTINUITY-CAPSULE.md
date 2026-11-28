@@ -15,15 +15,15 @@ O **Idea Evolution Engine (IEE)** é um sistema de investigação deliberativa g
 ---
 
 ## 2. Onde Estamos Hoje (Estado Operacional)
-- **Atualizado em:** 2026-10-04; este estado vigente supersede a cápsula histórica M05/M06 abaixo.
-- **Fase atual:** FioIdeias V1.2 M5 — projeção local dos resultados de maturação na UI.
-- **Base M5:** HEAD inicial `544bb9a6884e7d98310e442d31dfb4fd1a8605cd`; contratos e gates M1–M4 e núcleo científico V1.1 permanecem congelados.
-- **M5:** adapter/UI projeta ledger de intenção, insights, caminhos candidatos, decisões abertas e cobertura estrutural; possibilidades e próximo passo mantêm seus rótulos epistêmicos; `UNRESOLVED` não se confunde com decisão humana.
-- **Verificação:** 46 testes focados, suíte determinística `637 passed, 0 failed, 1 PytestCollectionWarning`, Playwright local offline em desktop/tablet/mobile; zero chamadas a provedor/Qwen.
-- **Limite epistemológico:** `NO_BLOCKING_GAP_DETECTED` apenas informa ausência de defeito bloqueante entre checks estruturais; reparo não comprova preservação semântica nem detecta contradição em prosa.
-- **Limitação de representação:** wire M2 mantém decisões como strings sem relações; M4 só introduz uma relação explícita no patch estrutural, sem fuzzy match.
-- **Autoridade:** o mesmo runner e guarda de custo são reutilizados; nenhuma citação, autoridade, proveniência ou decisão humana é editável. Nenhuma chamada a provedor/Qwen nesta missão.
-- **Próximo passo:** concluir commit/push normal de M5 somente nesta branch e parar. M6 requer missão humana separada.
+- **Atualizado em:** 2026-11-27; esta seção supersede os snapshots M5/M06 históricos.
+- **Fase atual:** FioIdeias V1.2 pós-R3 — Strict Domain Wire Contract concluído offline.
+- **Código R3:** `5af46eef8a61b01f29c2e078b1d4f307486d03c2` na branch `fioideias/v1.2-maturation`.
+- **Mudança R3:** `importance`, `origin_type` e `status` do first pass usam os vocabulários canônicos fechados já existentes. O schema provider-facing não aceita aliases como `high`, `Alta`, `captured` ou `ACTIVE`.
+- **Schema strict:** 4.744 caracteres; compatibilidade strict Cerebras validada offline. Nenhum significado da maturação, M3, M4 ou UI foi alterado.
+- **Verificação:** 30 testes direcionados PASS; 582 testes não dependentes do ambiente histórico M05.5 PASS, 1 warning conhecido. A suíte integral encontrou 39 falhas do harness M05.5 por dependências/paths de ambiente históricos ausentes, não por regressão R3.
+- **Limite epistemológico:** structured output válido não comprova preservação semântica. `NO_BLOCKING_GAP_DETECTED` continua estritamente estrutural.
+- **Gargalo atual:** obter um artefato Fiobase V1.2 válido e comparar independentemente as intenções da fonte com ledger e Forma Atual.
+- **Próximo passo:** uma única execução prospectiva da Fiobase em rota explicitamente autorizada; nenhuma chamada externa, retry ou provider hopping está autorizado implicitamente por esta cápsula.
 
 ---
 

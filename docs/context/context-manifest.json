@@ -1,22 +1,23 @@
 {
   "schema_version": "1.0.0",
   "project": "Idea Evolution Engine (IEE)",
-  "current_phase": "V1.2_MATURATION",
+  "current_phase": "V1.2_STRICT_WIRE_PROSPECTIVE_PROOF",
   "foundation_ready": true,
   "constitution_version": "1.0",
   "constitution_hash": "5337f466a6f6e450ab4c517a8d43b642fcf6b713d75095c878b71a0417e77468",
-  "next_product_target": "V1.2_M6 (requires separate human mission)",
+  "next_product_target": "V1.2_PROSPECTIVE_FIOBASE_PROOF (requires explicit human authorization)",
   "advanced_architecture_status": "TARGET",
   "fioos_integration_status": "PROTOCOL_SPECIFIED_NOT_IMPLEMENTED",
   "default_branch": "main",
   "remote_repository": "https://github.com/phpedrogarcia-afk/idea-evolution-engine.git",
-  "latest_checkpoint": "CP-20261004-004",
+  "latest_checkpoint": "CP-20261127-001",
   "last_known_good_checkpoint": "CP-20260901-015",
-  "current_objective": "Project supported V1.2 maturation fields in the local UI without changing the V1.1 scientific core.",
-  "current_active_task": "FIOIDEIAS-V1.2-M5-UI-MATURATION-PROJECTION (implementation and verification complete)",
-  "next_authorized_work": "M5 authorizes normal commit and fast-forward push only to origin/fioideias/v1.2-maturation, then stop. M6 requires a separate human mission.",
-  "updated_at": "2026-10-04T14:46:52-03:00",
+  "current_objective": "Prove real Fiobase maturation after R3 strict domain-wire hardening, then independently assess source-to-current-form semantic coverage.",
+  "current_active_task": "R3 complete at 5af46eef8a61b01f29c2e078b1d4f307486d03c2; prospective Fiobase proof pending explicit external-send authorization.",
+  "next_authorized_work": "Commit/push R3 continuity records. No external model call is authorized until the user explicitly authorizes sending the exact Fiobase input to the selected provider.",
+  "updated_at": "2026-11-28T00:00:14.154463-03:00",
   "required_read_order": [
+    "docs/PROJECT-COMPASS.md",
     "AI-START-HERE.md",
     "docs/context/CURRENT-STATE.md",
     "docs/context/ACTIVE-QUEUE.md",
@@ -28,6 +29,7 @@
     "docs/specs/IEE-FIOOS-PROTOCOL-v1.0.md"
   ],
   "canonical_documents": [
+    "docs/PROJECT-COMPASS.md",
     "AI-START-HERE.md",
     "AGENTS.md",
     "README.md",
@@ -119,17 +121,18 @@
   ],
   "superseded_documents": [],
   "critical_file_hashes": {
-    "AI-START-HERE.md": "f91c8bbb58c8c22a3c15cd3f030df099b57c2e98a332156e6cde47fa019764b0",
-    "AGENTS.md": "d680a17192193dce5e9ea485bfe85a44fff3b352c36bb0f4440f7718ac9e6a77",
+    "AI-START-HERE.md": "a682fd75289b89916f56829047b2511608ecaeaffcd74b63a9db4dc3feb61e37",
+    "AGENTS.md": "8e8df5e9be78d6e1e46952c1536edcf3d92ec73765521ea637e9de2fe3c5445a",
     "README.md": "c63ea5c5edbc8dce8aeb841bfc524c401d73479eae9c3f0c1f497baff76a2b6b",
     "docs/GOVERNANCE-INVARIANTS.md": "9cce61ce9303dd4a5f2914a2912700b5f4751cfc3607f0b0b22e490f03d47bda",
     "docs/DECISIONS-LEDGER.md": "dde6a3f55691d0f0f64727ea839f151257e268d7ed387276ec28688a59dfd707",
     "docs/TERMINOLOGY.md": "8972dd35f5c417d6813871397e152f812c894100252b7973f5c211d467f5ec00",
-    "docs/context/CURRENT-STATE.md": "0a6d23d07d9cb742913df06e77c6f21c90242c4a681f89f2cd780947cafb50fe",
-    "docs/context/ACTIVE-QUEUE.md": "eef8635f659acd4ead2b4a0feb3538ae4f33211b25dfb0bb0d0a91bf315d8bee",
-    "docs/context/CONTINUITY-CAPSULE.md": "ddb46f2b40f7773e2ae3d7917249d8a39bc1662d8720b36d01fd9c3e21ad7597",
+    "docs/context/CURRENT-STATE.md": "eb32b893a1c780ae3dcfa58bb9b2bc45c5f025b85ef6a6db121fbd98c7e799ab",
+    "docs/context/ACTIVE-QUEUE.md": "d5f32b67de84dbf609028e577331cf6d3cf3ce08e54310803f8b2f8464fe54ff",
+    "docs/context/CONTINUITY-CAPSULE.md": "b93ae5482cf0f89f427c1ad600a2bbf7467afae7c5d39844ad73fcaf6ef23973",
     "docs/doctrine/OPERATING-DOCTRINE.md": "374cadaa221f320f609f0f741927d0e5b29e037a6342f0654553659c45be14cb",
-    "docs/doctrine/source/CONSTRUCTION-CONSTITUTION-v1.0.md": "5337f466a6f6e450ab4c517a8d43b642fcf6b713d75095c878b71a0417e77468"
+    "docs/doctrine/source/CONSTRUCTION-CONSTITUTION-v1.0.md": "5337f466a6f6e450ab4c517a8d43b642fcf6b713d75095c878b71a0417e77468",
+    "docs/PROJECT-COMPASS.md": "84ccc532b59c484e22868c973162ce27f8f71a84d81fea4bf486d8f0c23bb3f8"
   },
-  "last_updated": "2026-10-04T08:50:54-03:00"
+  "last_updated": "2026-11-28T00:00:14.154463-03:00"
 }

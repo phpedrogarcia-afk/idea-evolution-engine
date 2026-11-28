@@ -331,3 +331,13 @@ Uma IA que pergunte: *"Por que temos o modo Single Agent como default?"* consegu
 
 
 
+
+
+---
+
+### [FINDING-032] Vocabulário Fechado Deve Existir na Fronteira do Modelo — R3
+- **Claim:** Falhas independentes em modelos/providers diferentes expuseram a mesma fragilidade: o first-pass wire aceitava strings arbitrárias em campos cujo domínio M1/M2 já possuía vocabulário fechado. Execuções observadas produziram valores não canônicos como `Alta`/`ACTIVE` e `high`/`captured`; o runtime só os rejeitava depois da geração. R3 move a restrição para o schema apresentado ao modelo: `importance`, `origin_type` e `status` agora usam diretamente os enums canônicos, preservados pela compactação do JSON Schema, sem aliases ou normalização silenciosa.
+- **Evidence:** commit de código `5af46eef8a61b01f29c2e078b1d4f307486d03c2`; `tests/test_v12_r3_strict_domain_wire_contract.py`; 30 testes direcionados PASS; schema strict com 4.744 caracteres e `validate_cerebras_strict_schema_compatibility = PASS`; 582 testes não dependentes do ambiente histórico M05.5 PASS. Evidências privadas das execuções reais permanecem locais e fora deste repositório.
+- **Status:** `IMPLEMENTED_AND_VERIFIED_OFFLINE / CROSS_PROVIDER_DEFECT_CLASS_SUPPORTED`.
+- **Limits:** A correção elimina uma falha mecânica de contrato; não prova qualidade da maturação, preservação de intenção ou ganho semântico da Fiobase. A suíte integral atual possui 39 falhas exclusivamente no harness histórico M05.5 por ambiente ausente/relocado (`openai-harmony==0.0.8`, credencial Cerebras e caminho antigo de holdout).
+- **Implications:** A próxima execução real deve testar a maturação sob o contrato estrito, não voltar a ensinar enums ao modelo. Se houver artefato válido, a decisão passa para cobertura semântica fonte → ledger → Forma Atual.
